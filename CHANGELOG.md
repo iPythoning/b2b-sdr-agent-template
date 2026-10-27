@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 
 ### <!-- 4 -->📝 Documentation
 
+- **handoff:** 项目速览路径跟随一一对应搬迁
 - AGENTS.md 增补工程原则与安全红线（完整版）
 - **handoff:** 补入从仓库自身提取的冷启动上下文
 - **handoff:** 迁入跨会话记忆中的项目知识
@@ -23,6 +24,8 @@ All notable changes to this project will be documented in this file.
 
 ### <!-- 7 -->🏗️ Chores
 
+- **node:** Pin Node 24 for local, CI\n\nNode 20 reached EOL 2026-04-30; Node 22 is in maintenance.\nNo hardcoded node-version remains where .node-version exists.
+- Add .node-version (Node 22) for local fnm auto-switch
 - Add git-cliff changelog generation
 - **sync:** 2026-06-14 run — no new release, WeChat queue still failing (HTTP 500)
 - **sync:** Hourly drain run #11 — no new release, wechat queue unchanged

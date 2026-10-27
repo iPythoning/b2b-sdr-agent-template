@@ -105,3 +105,9 @@ advinservers / lisahost 这类小供应商**续费到账不会自动恢复被停
 | 日期 | 操作者 | 摘要 |
 |---|---|---|
 | 2026-08-01 | agents-handoff.sh | 初始化交接状态（含真实 git 基线）|
+
+## 2026-10-26 · Node 24 升版
+
+- `.node-version` Node 22→24；CI 的 `node-version` 改为 `node-version-file: .node-version`。
+- `npm test` 全通过（Node 24.21.0）；gitserver gate.cmd=npm test 已生效。
+- GitHub 账号停用（403 suspended），真源改自建 `pulse:/srv/git/b2b-sdr-agent-template.git`，本提交已推送。
