@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 
 ### <!-- 4 -->📝 Documentation
 
+- **handoff:** Record Node 24 pin and gitserver source
 - **handoff:** 项目速览路径跟随一一对应搬迁
 - AGENTS.md 增补工程原则与安全红线（完整版）
 - **handoff:** 补入从仓库自身提取的冷启动上下文

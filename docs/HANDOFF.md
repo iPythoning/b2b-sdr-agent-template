@@ -111,3 +111,8 @@ advinservers / lisahost 这类小供应商**续费到账不会自动恢复被停
 - `.node-version` Node 22→24；CI 的 `node-version` 改为 `node-version-file: .node-version`。
 - `npm test` 全通过（Node 24.21.0）；gitserver gate.cmd=npm test 已生效。
 - GitHub 账号停用（403 suspended），真源改自建 `pulse:/srv/git/b2b-sdr-agent-template.git`，本提交已推送。
+
+## 2026-10-26 · GitHub Actions 退役
+
+- `.github/workflows/validate.yml` 移到 `ops/legacy/github-workflows/`；`scripts/validate-template.sh` 的必检清单同步改路径。
+- 本地门禁仍是 `npm test`（harness 与 gitserver pre-receive 同一入口）。

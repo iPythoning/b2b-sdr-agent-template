@@ -21,7 +21,7 @@ require_cmd jq
 
 for file in \
   README.md README.zh-CN.md CHANGELOG.md SKILL.md \
-  .github/workflows/validate.yml \
+  ops/legacy/github-workflows/validate.yml \
   workspace/IDENTITY.md workspace/SOUL.md workspace/AGENTS.md workspace/USER.md \
   workspace/MEMORY.md workspace/HEARTBEAT.md workspace/TOOLS.md \
   deploy/config.sh.example deploy/deploy.sh deploy/doctor.sh deploy/generate-config.sh deploy/skill-profiles.sh \
