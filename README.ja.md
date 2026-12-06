@@ -4,7 +4,7 @@
 
 リードキャプチャから商談クロージングまで、**完全なセールスパイプライン**を WhatsApp、Telegram、Email で処理する AI セールス開発担当者（SDR）を構築するための、オープンソースで本番環境対応のテンプレート。
 
-[OpenClaw](https://openclaw.dev) をベースに構築され、実際の B2B 輸出企業で実戦テスト済み。
+**フレームワーク非依存：** 同じコンテキストを [OpenClaw](https://openclaw.dev)、Claude Code、Codex、Cursor、Gemini CLI、Hermes、または独自のエージェントループで実行できます。
 
 **🌐 [English](./README.md) | [中文](./README.zh-CN.md) | [Español](./README.es.md) | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | 日本語 | [Русский](./README.ru.md)**
 

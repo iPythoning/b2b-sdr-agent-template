@@ -4,7 +4,7 @@
 
 Una plantilla de código abierto, lista para producción, para construir Representantes de Desarrollo de Ventas (SDR) con IA que manejan el **pipeline de ventas completo** — desde la captura de leads hasta el cierre de tratos — a través de WhatsApp, Telegram y email.
 
-Construido sobre [OpenClaw](https://openclaw.dev), probado en batalla con empresas reales de exportación B2B.
+**Sin dependencia de framework:** el mismo contexto funciona con [OpenClaw](https://openclaw.dev), Claude Code, Codex, Cursor, Gemini CLI, Hermes o tu propio bucle de agente.
 
 **🌐 [English](./README.md) | [中文](./README.zh-CN.md) | Español | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
 

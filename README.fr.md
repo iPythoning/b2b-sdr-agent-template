@@ -4,7 +4,7 @@
 
 Un modèle open-source prêt pour la production pour créer des représentants commerciaux IA (SDR) qui gèrent **l'intégralité du pipeline de vente** — de la capture de leads à la conclusion des affaires — via WhatsApp, Telegram et email.
 
-Construit sur [OpenClaw](https://openclaw.dev), éprouvé avec de vraies entreprises d'export B2B.
+**Sans dépendance à un framework :** le même contexte fonctionne avec [OpenClaw](https://openclaw.dev), Claude Code, Codex, Cursor, Gemini CLI, Hermes ou votre propre boucle d'agent.
 
 **🌐 [English](./README.md) | [中文](./README.zh-CN.md) | [Español](./README.es.md) | Français | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
 

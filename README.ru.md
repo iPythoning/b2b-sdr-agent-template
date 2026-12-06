@@ -4,7 +4,7 @@
 
 Open-source шаблон производственного уровня для создания AI-агентов по развитию продаж (SDR), которые обрабатывают **полный цикл продаж** — от захвата лидов до закрытия сделок — через WhatsApp, Telegram и электронную почту.
 
-Построен на [OpenClaw](https://openclaw.dev), проверен в реальных B2B экспортных компаниях.
+**Без привязки к фреймворку:** один и тот же контекст работает с [OpenClaw](https://openclaw.dev), Claude Code, Codex, Cursor, Gemini CLI, Hermes или вашим собственным циклом агента.
 
 **🌐 [English](./README.md) | [中文](./README.zh-CN.md) | [Español](./README.es.md) | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | Русский**
 

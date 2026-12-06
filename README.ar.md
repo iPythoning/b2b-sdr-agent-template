@@ -4,7 +4,7 @@
 
 قالب مفتوح المصدر وجاهز للإنتاج لبناء ممثلي تطوير المبيعات AI (SDRs) الذين يتعاملون مع **خط المبيعات الكامل** — من التقاط العملاء المحتملين إلى إغلاق الصفقات — عبر WhatsApp وTelegram والبريد الإلكتروني.
 
-مبني على [OpenClaw](https://openclaw.dev)، تم اختباره في الواقع مع شركات التصدير B2B الحقيقية.
+**بدون الاعتماد على إطار عمل واحد:** يعمل السياق نفسه مع [OpenClaw](https://openclaw.dev) وClaude Code وCodex وCursor وGemini CLI وHermes أو حلقة الوكيل الخاصة بك.
 
 **🌐 [English](./README.md) | [中文](./README.zh-CN.md) | [Español](./README.es.md) | [Français](./README.fr.md) | العربية | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
 

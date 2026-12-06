@@ -131,5 +131,6 @@ advinservers / lisahost 这类小供应商**续费到账不会自动恢复被停
 - 新增 `scripts/render-agent-context.sh`：把 7 层 workspace、技能索引、产品目录渲染成单个上下文包，`--runtime`/`--out`/`--check` 三个参数，任意 Agent 运行时可直接加载。
 - 新增 `adapters/`：OpenClaw、Claude Code、Codex、Cursor、Gemini CLI、Hermes、自建循环各一份加载指南；OpenClaw 降级为参考部署，不再是唯一入口。
 - 中英文 README 快速开始改为「方式 A 任意运行时 → B OpenClaw → C Hermes → D 参考部署」，架构图运行时层改为多运行时；`SKILL.md`、`package.json`、`install.sh` 去掉 OpenClaw 单一依赖表述。
+- 其他语言 README 首段同步改为运行时无关表述，保留 OpenClaw 作为可选运行时链接。
 - 技能脚本新增 `SDR_HOME`（回退 `OPENCLAW_HOME`，默认 `~/.b2b-sdr`），非 OpenClaw 运行时有独立状态目录。
 - 验证：`npm test` 10/10 通过（新增 Portable agent context bundle 检查）。ADR：`docs/adr/0001-runtime-agnostic-adapters.md`。
