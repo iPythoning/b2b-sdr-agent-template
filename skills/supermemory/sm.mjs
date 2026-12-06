@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlink
 import { join } from 'path';
 import { createHash } from 'crypto';
 
-const MEMORY_DIR = join(process.env.OPENCLAW_HOME || join(process.env.HOME, '.openclaw'), 'memory', 'vectors');
+const MEMORY_DIR = join(process.env.SDR_HOME || process.env.OPENCLAW_HOME || join(process.env.HOME, '.b2b-sdr'), 'memory', 'vectors');
 
 // Ensure directory exists
 if (!existsSync(MEMORY_DIR)) mkdirSync(MEMORY_DIR, { recursive: true });

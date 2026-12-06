@@ -61,6 +61,8 @@ The hosted app also gives you a human approval queue, a unified WhatsApp + email
 
 The same 10-stage SDR workflow is packaged here as plain Markdown + shell. Inspect it, fork it, run it on your own server. No lock-in: the workspace files are yours.
 
+**Runtime-agnostic by design.** Load the same context into OpenClaw, Claude Code, Codex, Cursor, Gemini CLI, Hermes, or your own agent loop with one command: `./scripts/render-agent-context.sh`. [Runtime adapters →](./adapters/README.md)
+
 **🌐 English | [中文](./README.zh-CN.md) | [Español](./README.es.md) | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
 
 > 📦 **Add-on · 2026-05-22** — **[WhatsApp Legacy Account Onboarding Spec v0.5](./whatsapp-old-account-onboarding/docs/README.md)** *(Path D — Multi-Device fetch)*: lowest-friction history acquisition — customer scans one QR, waits for Multi-Device sync, `bootstrap.sh` pulls .txt files straight from PulseAgent. No backup, no password, no USB. Three-layer architecture (MemOS + sales_playbook + conversation_history), A/B/C/D delivery decision tree, strict auto-onboard gate. [Release notes →](https://github.com/iPythoning/b2b-sdr-agent-template/releases/tag/whatsapp-onboarding-v0.5)
@@ -85,7 +87,8 @@ The same 10-stage SDR workflow is packaged here as plain Markdown + shell. Inspe
 │  Product KB    → Your product catalog           │
 │  Cron Jobs     → 14 automated pipeline checks   │
 ├─────────────────────────────────────────────────┤
-│  OpenClaw Gateway (WhatsApp / Telegram / Email) │
+│  Runtime: OpenClaw · Claude Code · Codex ·      │
+│  Cursor · Gemini CLI · Hermes · any agent loop  │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -93,7 +96,32 @@ Each layer is a Markdown file you customize for your business. The AI reads all 
 
 ## Quick Start
 
-### Option A: OpenClaw Users (1 Command)
+### Option A: Any agent runtime (2 minutes)
+
+The workspace is plain Markdown + shell. Render all seven layers, the skill
+index, and the product catalog into one bundle, then load it in whichever
+runtime you already use:
+
+```bash
+git clone https://github.com/iPythoning/b2b-sdr-agent-template.git
+cd b2b-sdr-agent-template
+./scripts/render-agent-context.sh --check
+./scripts/render-agent-context.sh --runtime generic > agent-context.md
+```
+
+| Runtime | Load the context as | Guide |
+|---------|---------------------|-------|
+| **Claude Code** | `CLAUDE.md` + `.claude/skills/` | [claude-code](./adapters/claude-code.md) |
+| **Codex CLI** | `AGENTS.md` | [codex](./adapters/codex.md) |
+| **Cursor** | `.cursor/rules/b2b-sdr.mdc` | [cursor](./adapters/cursor.md) |
+| **Gemini CLI** | `GEMINI.md` | [gemini-cli](./adapters/gemini-cli.md) |
+| **OpenClaw** | workspace + native skills | [OpenClaw](./adapters/openclaw.md) |
+| **Hermes** | skill install | [hermes](./adapters/hermes.md) |
+| **Your own loop** | system prompt | [custom](./adapters/custom.md) |
+
+Full matrix, state layout, and channel options: **[Runtime adapters →](./adapters/README.md)**.
+
+### Option B: OpenClaw (1 Command)
 
 If you already have [OpenClaw](https://openclaw.dev) running:
 
@@ -116,7 +144,7 @@ cp ~/.openclaw/workspace/skills/b2b-sdr-agent/references/*.md ~/.openclaw/worksp
 
 Replace all `{{placeholders}}` with your actual company info, and your AI SDR is live.
 
-### Option A2: Hermes Agent Users (1 Command)
+### Option C: Hermes Agent (1 Command)
 
 If you use [Hermes Agent](https://github.com/NousResearch/hermes-agent) instead of OpenClaw:
 
@@ -128,7 +156,9 @@ Same 10-stage SDR pipeline, adapted for Hermes conventions (native cron, skill c
 
 → [**b2b-sdr-hermes-skill repo**](https://github.com/iPythoning/b2b-sdr-hermes-skill)
 
-### Option B: Full Deployment (5 Minutes)
+### Option D: Reference deployment (OpenClaw gateway, 5 minutes)
+
+> This path wires WhatsApp Web, Telegram, email, cron, and ChromaDB on your own VPS through OpenClaw. Other runtimes can skip it and use their adapter guide above.
 
 #### 1. Clone & Configure
 

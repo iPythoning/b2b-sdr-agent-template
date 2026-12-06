@@ -19,7 +19,7 @@ import { join } from 'path';
 import { createHash } from 'crypto';
 
 const CHROMA_DIR = join(
-  process.env.OPENCLAW_HOME || join(process.env.HOME, '.openclaw'),
+  process.env.SDR_HOME || process.env.OPENCLAW_HOME || join(process.env.HOME, '.b2b-sdr'),
   'memory', 'chroma'
 );
 

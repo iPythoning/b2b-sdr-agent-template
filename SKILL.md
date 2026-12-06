@@ -1,6 +1,6 @@
 ---
 name: b2b-sdr-agent
-description: "Open-source B2B AI SDR template. 7-layer context system with 10-stage sales pipeline, 4-layer anti-amnesia memory, 14 automated pipeline checks, WhatsApp IP isolation, multi-channel (WhatsApp+Telegram+Email). Built on OpenClaw."
+description: "Open-source B2B AI SDR template. 7-layer context system with 10-stage sales pipeline, 4-layer anti-amnesia memory, 14 automated pipeline checks, WhatsApp IP isolation, multi-channel (WhatsApp+Telegram+Email). Runtime-agnostic: OpenClaw, Claude Code, Codex, Cursor, Gemini CLI, or your own agent loop."
 license: MIT-0
 ---
 

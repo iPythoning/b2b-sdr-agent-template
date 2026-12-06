@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-QUEUE_DIR="${OPENCLAW_HOME:-$HOME/.openclaw}/delivery-queue"
+QUEUE_DIR="${SDR_HOME:-${OPENCLAW_HOME:-$HOME/.b2b-sdr}}/delivery-queue"
 mkdir -p "$QUEUE_DIR"
 shopt -s nullglob
 

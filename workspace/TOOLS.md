@@ -1,5 +1,7 @@
 # TOOLS.md — Tool Configuration
 
+> This file documents the OpenClaw reference runtime. Running another runtime? Map these operations to your own tool layer — the contract (CRM, channels, memory, quotes) stays the same.
+
 > **⚠ Security upgrade — OpenClaw v2026.4.20+**
 > v2026.4.20 closes multiple env-injection vectors (all `OPENCLAW_*` keys + `MINIMAX_API_HOST` + `NODE_OPTIONS` blocked from workspace `.env`), extends the config mutation guard so agents cannot rewrite operator-trusted paths, and scopes WebSocket broadcasts to `operator.read`. Upgrade: `npm install -g openclaw@latest` then `openclaw gateway install --force && openclaw gateway restart`.
 >

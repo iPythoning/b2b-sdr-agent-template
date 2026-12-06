@@ -50,8 +50,8 @@ banner() {
   echo " |  __/| |_| | \__ \  __/ | (_| |  __/| | | | |_ "
   echo " |_|    \__,_|_|___/\___|\__,_|\___||_| |_|\__|"
   echo -e "${NC}"
-  echo -e "${BOLD}  B2B SDR Agent Template — AI Sales Rep for Export Business${NC}"
-  echo -e "${DIM}  Powered by OpenClaw | https://github.com/${REPO}${NC}"
+  echo -e "${BOLD}  B2B SDR Agent Template — AI Sales Rep for B2B Teams${NC}"
+  echo -e "${DIM}  Runtime-agnostic · OpenClaw reference deploy | https://github.com/${REPO}${NC}"
   echo ""
 }
 

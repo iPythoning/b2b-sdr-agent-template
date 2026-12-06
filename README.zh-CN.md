@@ -47,6 +47,8 @@
 
 同一套 10 阶段 SDR 工作流以纯 Markdown + Shell 打包在本仓库：可审查、可 Fork、可部署到自己的服务器，不锁定。
 
+**不绑定任何 Agent 框架。** 同一份上下文可加载到 OpenClaw、Claude Code、Codex、Cursor、Gemini CLI、Hermes，或你自己的 Agent 循环：`./scripts/render-agent-context.sh`。[运行时适配器 →](./adapters/README.md)
+
 **🌐 [English](./README.md) | 中文 | [Español](./README.es.md) | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
 
 > 📦 **附加模块 · 2026-05-22** — **[WhatsApp 老号接入规范 v0.5](./whatsapp-old-account-onboarding/docs/README.zh-CN.md)** *（Path D — Multi-Device 同步）*：摩擦最小的历史获取路径——客户扫一次 QR，等 Multi-Device 同步，`bootstrap.sh` 直接从 PulseAgent 拉 .txt。无备份、无密码、无 USB。v0.4 备份提取仍是零停机租户的默认。三层架构（MemOS + sales_playbook + conversation_history）、A/B/C/D 交付决策树、严格自动接入闸。[Release 说明 →](https://github.com/iPythoning/b2b-sdr-agent-template/releases/tag/whatsapp-onboarding-v0.5)
@@ -71,7 +73,8 @@
 │  产品知识库     → 你的产品目录                      │ 
 │  Cron Jobs     → 14 个自动化 Pipeline 检查         │
 ├─────────────────────────────────────────────────┤
-│  OpenClaw Gateway (WhatsApp / Telegram / Email)  
+│  运行时：OpenClaw · Claude Code · Codex ·       │
+│  Cursor · Gemini CLI · Hermes · 任意 Agent 循环   │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -79,7 +82,30 @@
 
 ## 快速开始
 
-### 方式 A：OpenClaw 用户（一条命令）
+### 方式 A：任意 Agent 运行时（2 分钟）
+
+工作区就是纯 Markdown + Shell。把 7 层上下文、技能索引和产品目录渲染成一个文件，加载到你正在用的运行时即可：
+
+```bash
+git clone https://github.com/iPythoning/b2b-sdr-agent-template.git
+cd b2b-sdr-agent-template
+./scripts/render-agent-context.sh --check
+./scripts/render-agent-context.sh --runtime generic > agent-context.md
+```
+
+| 运行时 | 加载方式 | 指南 |
+|--------|----------|------|
+| **Claude Code** | `CLAUDE.md` + `.claude/skills/` | [claude-code](./adapters/claude-code.md) |
+| **Codex CLI** | `AGENTS.md` | [codex](./adapters/codex.md) |
+| **Cursor** | `.cursor/rules/b2b-sdr.mdc` | [cursor](./adapters/cursor.md) |
+| **Gemini CLI** | `GEMINI.md` | [gemini-cli](./adapters/gemini-cli.md) |
+| **OpenClaw** | workspace + 原生 skills | [OpenClaw](./adapters/openclaw.md) |
+| **Hermes** | 安装 skill | [hermes](./adapters/hermes.md) |
+| **自建循环** | system prompt | [custom](./adapters/custom.md) |
+
+完整矩阵、状态目录与渠道方案：**[运行时适配器 →](./adapters/README.md)**。
+
+### 方式 B：OpenClaw（一条命令）
 
 如果你已经在运行 [OpenClaw](https://openclaw.dev)：
 
@@ -100,7 +126,9 @@ cp ~/.openclaw/workspace/skills/b2b-sdr-agent/references/*.md ~/.openclaw/worksp
 
 把所有 `{{占位符}}` 替换成你的真实信息，AI SDR 即刻上线。
 
-### 方式 B：完整部署（5 分钟）
+### 方式 C：参考部署（OpenClaw 网关，5 分钟）
+
+> 这条路径用 OpenClaw 在你的 VPS 上接好 WhatsApp Web、Telegram、邮件、Cron 与 ChromaDB。其他运行时可以跳过，直接看上面的适配器指南。
 
 #### 1. 克隆 & 配置
 

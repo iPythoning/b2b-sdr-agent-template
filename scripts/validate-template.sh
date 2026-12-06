@@ -26,7 +26,10 @@ for file in \
   workspace/MEMORY.md workspace/HEARTBEAT.md workspace/TOOLS.md \
   deploy/config.sh.example deploy/deploy.sh deploy/doctor.sh deploy/generate-config.sh deploy/skill-profiles.sh \
   skills/chroma-memory/SKILL.md skills/chroma-memory/chroma.mjs \
-  product-kb/catalog.json product-kb/scripts/generate-pi.js
+  product-kb/catalog.json product-kb/scripts/generate-pi.js \
+  adapters/README.md adapters/openclaw.md adapters/hermes.md adapters/claude-code.md \
+  adapters/codex.md adapters/cursor.md adapters/gemini-cli.md adapters/custom.md \
+  scripts/render-agent-context.sh
 do
   require_file "$file"
 done
@@ -36,6 +39,10 @@ while IFS= read -r script; do
   bash -n "$script"
 done < <(find "$ROOT" -path "$ROOT/.git" -prune -o -type f -name '*.sh' -print)
 pass "Shell scripts parse cleanly"
+
+bash "$ROOT/scripts/render-agent-context.sh" --check >/dev/null
+bash "$ROOT/scripts/render-agent-context.sh" --runtime claude-code --check >/dev/null
+pass "Portable agent context bundle renders for any runtime"
 
 jq empty "$ROOT/product-kb/catalog.json"
 jq empty "$ROOT/product-kb/products/example-product/info.json"
