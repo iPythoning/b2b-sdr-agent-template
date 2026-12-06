@@ -90,6 +90,23 @@ pass "OpenClaw config generation works"
 
 awk '
   /^SERVER_HOST=/ { print "SERVER_HOST=\"127.0.0.1\""; next }
+  /^MODEL_PRESET=/ { print "MODEL_PRESET=\"grok\""; next }
+  /^GROK_API_KEY=/ { print "GROK_API_KEY=\"xai-validation\""; next }
+  /^FALLBACK_API_KEY=/ { print "FALLBACK_API_KEY=\"\""; next }
+  { print }
+' "$ROOT/deploy/config.sh.example" > "$TMP_DIR/deploy/config.sh"
+
+bash "$ROOT/deploy/generate-config.sh" "$TMP_DIR/deploy" >/dev/null
+jq -e '
+  .agents.defaults.model.primary == "xai/grok-4.7" and
+  .models.providers.xai.baseUrl == "https://api.x.ai/v1" and
+  .models.providers.xai.api == "openai-completions" and
+  (.agents.defaults.model.fallbacks == null)
+' "$TMP_DIR/deploy/openclaw.json" >/dev/null
+pass "Grok model preset generation works"
+
+awk '
+  /^SERVER_HOST=/ { print "SERVER_HOST=\"127.0.0.1\""; next }
   /^SERVER_USER=/ { print "SERVER_USER=\"openclaw\""; next }
   /^PRIMARY_API_KEY=/ { print "PRIMARY_API_KEY=\"sk-validation-primary\""; next }
   /^FALLBACK_API_KEY=/ { print "FALLBACK_API_KEY=\"sk-validation-fallback\""; next }

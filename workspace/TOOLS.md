@@ -52,6 +52,18 @@ WhatsApp restricts outbound messages after 72h of customer inactivity:
 3. Never mark CRM as "contacted" if message delivery actually failed
 4. Implement delivery receipt verification — check for sent/delivered/read status
 
+### Official WhatsApp Business Cloud API (optional)
+The default channel above uses WhatsApp Web (Baileys). For compliance-sensitive or multi-tenant deployments, switch to Meta's official Cloud API via the `openclaw-whatsapp-cloud` plugin. It uses the same three credentials as xAI GrokBot's WhatsApp Business connector:
+
+| Credential | Env var |
+|---|---|
+| WhatsApp Business Account ID | `WHATSAPP_BUSINESS_ACCOUNT_ID` (preflight only) |
+| Access token | `WHATSAPP_ACCESS_TOKEN` |
+| Phone number ID | `WHATSAPP_PHONE_NUMBER_ID` |
+
+Validate them first: `./scripts/whatsapp-business-preflight.sh`.
+Full setup (GrokBot and self-hosted): [docs/GROKBOT-WHATSAPP-BUSINESS.md](../docs/GROKBOT-WHATSAPP-BUSINESS.md).
+
 ## Control Dashboard
 Web UI for monitoring bot status, conversations, and cron jobs.
 Access: `http://SERVER_IP:{{gateway_port}}/?token=<see openclaw.json>`
@@ -227,9 +239,57 @@ OpenClaw supports multiple AI model providers. The recommended provider is Claud
 | StepFun | openai-completions | Added v2026.4.5 — Chinese provider |
 | Gemma 4 (Google) | openai-completions | Added v2026.4.7 — use `thinkingOff: true` for fast, non-reasoning responses |
 | Arcee AI | openai-completions | Added v2026.4.7 — Trinity catalog; task-specialized models for targeted workflows |
-| xAI / Grok | openai-completions | `api.grok.x.ai` recognized as native endpoint as of v2026.4.8 |
+| xAI / Grok | openai-completions | `https://api.x.ai/v1` · `grok-4.7` (500k context) — API key or OAuth, see below |
 | Codex (GPT-5 family) | codex | Added v2026.4.10 — use `codex/gpt-5` or `codex/gpt-5.4`; Codex-managed auth, native threads, auto-compaction |
 | Custom / self-hosted | openai-completions | Point `baseUrl` to your endpoint; add `allowPrivateNetwork: true` for trusted internal endpoints (v2026.4.10+) |
+
+### Grok (xAI) — API key or OAuth
+
+Grok 4.7 is xAI's flagship model: 500k context, agentic tool calling, configurable reasoning, and image input. Two auth paths work with OpenClaw:
+
+**API key (used by this template's `MODEL_PRESET="grok"`)**
+
+```yaml
+models:
+  providers:
+    xai:
+      baseUrl: "https://api.x.ai/v1"
+      apiKey: "xai-..."
+      api: "openai-completions"
+      models:
+        - id: "grok-4.7"
+          name: "Grok 4.7"
+          reasoning: true
+          input: ["text", "image"]
+          contextWindow: 500000
+          maxTokens: 32768
+agents:
+  defaults:
+    model:
+      primary: "xai/grok-4.7"
+```
+
+**OAuth (SuperGrok / X Premium, no API key)**
+
+```bash
+openclaw models auth login --provider xai --method oauth
+openclaw models set xai/grok-4.7
+```
+
+The OAuth flow uses device-code verification, so it works over SSH and on a VPS. OpenClaw's bundled `xai` provider also exposes server-side `web_search`, `x_search`, `code_execution`, image/video generation, and TTS — useful for lead research and creative follow-ups.
+
+**Switching this template to Grok**
+
+```bash
+# deploy/config.sh
+MODEL_PRESET="grok"
+GROK_API_KEY="xai-..."
+FALLBACK_API_KEY=""      # optional: keep DeepSeek as fallback by setting its key
+```
+
+Then redeploy or run `./deploy/generate-config.sh deploy`. The primary model becomes `xai/grok-4.7`; the DeepSeek fallback is dropped automatically when no DeepSeek key is present.
+
+**Cost note:** Grok 4.7 is $2 / 1M input and $6 / 1M output tokens. xAI doubles input, cached-input, and output rates when a request crosses the 200k-token long-context threshold. Keep `contextTokens` at 60k for SDR conversations and use `/compact` for long threads.
 
 **Claude thinking blocks (v2026.4.8+):** Interleaved thinking blocks are now correctly preserved and forwarded for Claude Opus 4.5+, Sonnet 4.5+, and all Claude 4-family models. Earlier versions were silently stripping thinking blocks before forwarding, causing reasoning regressions on complex SDR tasks (multi-step BANT, objection handling chains, pricing negotiations). No config change needed — works automatically after upgrade.
 

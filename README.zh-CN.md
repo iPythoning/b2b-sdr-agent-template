@@ -1,18 +1,55 @@
 # B2B SDR Agent 模板
 
-> 5 分钟，让任何 B2B 外贸企业拥有 AI 销售代表。
+<p align="center">
+  <a href="https://pulseagent.io/app"><img src="./social-preview.png" alt="PulseAgent — 六人数字销售团队" width="100%"></a>
+</p>
 
-一套开源、生产就绪的 AI SDR（销售开发代表）模板，覆盖**完整销售管线** — 从线索获取到成交 — 支持 WhatsApp、Telegram 和邮件。
+**开源的 B2B AI 销售团队。** 六位数字员工 —— 拓客、背调、外联、资格筛选、市场策略、成交运营 —— 7×24 小时在 WhatsApp、邮件和 Telegram 上工作。
 
-基于 [OpenClaw](https://openclaw.dev) 构建，已在真实外贸企业验证。
+**在 [pulseagent.io/app](https://pulseagent.io/app) 直接使用托管团队** —— 六位员工，几分钟上岗，**$49/月起**，**30 天无理由退款**。或者**免费自托管本仓库**，客户数据完整留在你自己的服务器。
 
-> ✅ **最新 · 2026-06-07** — **Template v3.8.0**：新增 GitHub Actions 自动跑 `npm test`、部署后 `deploy/doctor.sh` 健康检查、非 root 部署远端路径配置，并扩展技能数量与 workspace 路径生成验收。[查看完整更新日志 →](./CHANGELOG.md)
+<p align="center">
+  <a href="https://pulseagent.io/app"><img src="https://img.shields.io/badge/▶_使用托管团队-pulseagent.io%2Fapp-6366f1?style=for-the-badge" alt="使用托管团队"></a>
+  <a href="#快速开始"><img src="https://img.shields.io/badge/自托管-5_分钟-111827?style=for-the-badge" alt="5 分钟自托管"></a>
+  <a href="./docs/GROKBOT-WHATSAPP-BUSINESS.md"><img src="https://img.shields.io/badge/GrokBot-WhatsApp_Business-000000?style=for-the-badge" alt="GrokBot WhatsApp Business"></a>
+</p>
 
-> 🚀 **平台 · 2026-06-03** — **OpenClaw v2026.6.1**：多 Agent workboard 编排、重构 Skill Workshop 控制台、8 平台渠道投递加固、iMessage SQLite 状态持久化、6 类热路径性能优化，以及 MiniMax M3 + GitHub Copilot agent runtime。[查看完整更新日志 →](./CHANGELOG.md)
+> **新增 · 2026-12-06** — **Grok 4.7 成为一等模型。** 在 `deploy/config.sh` 设置 `MODEL_PRESET="grok"`，整套 SDR 即可运行在 xAI `grok-4.7` 上（50 万上下文、工具调用、图像输入）。同时新增 [GrokBot → WhatsApp Business 指南](./docs/GROKBOT-WHATSAPP-BUSINESS.md)，附带只读凭据预检脚本。
 
-> 📦 **附加模块 · 2026-05-22** — **[WhatsApp 老号接入规范 v0.5](./whatsapp-old-account-onboarding/docs/README.zh-CN.md)** *（Path D — Multi-Device 同步）*：摩擦最小的历史获取路径——客户扫一次 QR，等 Multi-Device 同步，`bootstrap.sh` 直接从 PulseAgent 拉 .txt。无备份、无密码、无 USB。v0.4 备份提取仍是零停机租户的默认。三层架构（MemOS + sales_playbook + conversation_history）、A/B/C/D 交付决策树、严格自动接入闸。[Release 说明 →](https://github.com/iPythoning/b2b-sdr-agent-template/releases/tag/whatsapp-onboarding-v0.5)
+### 托管还是自托管？
+
+| | **托管 — PulseAgent** | **自托管 — 本仓库** |
+|---|---|---|
+| **首个线索时间** | 几分钟 | VPS 上约 5 分钟 |
+| **团队** | 六位数字员工，可按需雇佣 | 一个可深度定制的 Agent |
+| **渠道** | WhatsApp、邮件、统一收件箱 | WhatsApp、Telegram、邮件 |
+| **人工控制** | 审核队列 + 30 分钟接管 | 你自己的审核流程 |
+| **CRM 与知识库** | 内置 | Google Sheets / Notion / REST + Markdown 知识库 |
+| **模型** | 托管，含 Grok | 默认 DeepSeek；可切 Grok、Kimi 或任意 OpenAI 兼容端点 |
+| **数据** | PulseAgent 托管 | 完整留在你的服务器 |
+| **成本** | $49/月起 · 30 天无理由退款 | 服务器 + 模型 API 费用 |
+| **适合** | 想立刻拿到结果的团队 | 想完全掌控的团队 |
+
+### 六位数字员工
+
+| 员工 | 角色 | 做什么 |
+|------|------|--------|
+| **Leo** | 拓客专家 | 从行业数据库、公开报告和社交网络中挖掘隐藏的高价值线索 |
+| **Ava** | 情报研究专家 | 把原始线索变成买家画像：组织架构、决策人、采购历史 |
+| **Marco** | 全球外联专家 | 撰写并发送多语言、符合文化习惯的邮件与 WhatsApp 外联 |
+| **Serena** | AI 销售开发代表 | 7×24 承接海量询盘，用 BANT、意向评分完成资格筛选与交接 |
+| **Iris** | 市场策略与产品情报 | 解读市场趋势、目标市场匹配度、合规与产品策略 |
+| **Orion** | 成交与运营协调 | CPQ 报价、谈判、交付计划与付款条件 |
+
+<p align="center"><sub><b>200+</b> 家企业 · <b>50,000+</b> 条线索 · <b>12,000+</b> 次外联对话 · <b>3,200+</b> 个合格商机 · <b>97.3%</b> 响应率</sub></p>
+
+托管版还提供人工审核队列、WhatsApp + 邮件统一收件箱与 30 分钟人工接管、CRM、知识库引导、工作流、市场、实时工具调用可视化，以及按量计费的 credits —— 每一步都可审计、可介入。
+
+同一套 10 阶段 SDR 工作流以纯 Markdown + Shell 打包在本仓库：可审查、可 Fork、可部署到自己的服务器，不锁定。
 
 **🌐 [English](./README.md) | 中文 | [Español](./README.es.md) | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
+
+> 📦 **附加模块 · 2026-05-22** — **[WhatsApp 老号接入规范 v0.5](./whatsapp-old-account-onboarding/docs/README.zh-CN.md)** *（Path D — Multi-Device 同步）*：摩擦最小的历史获取路径——客户扫一次 QR，等 Multi-Device 同步，`bootstrap.sh` 直接从 PulseAgent 拉 .txt。无备份、无密码、无 USB。v0.4 备份提取仍是零停机租户的默认。三层架构（MemOS + sales_playbook + conversation_history）、A/B/C/D 交付决策树、严格自动接入闸。[Release 说明 →](https://github.com/iPythoning/b2b-sdr-agent-template/releases/tag/whatsapp-onboarding-v0.5)
 
 ---
 
@@ -220,10 +257,38 @@ AI 在长对话和跨会话时会丢失上下文。我们的 **4 层反失忆架
 
 | 预设 | 技能数 | 适用场景 |
 |------|--------|----------|
-| `b2b_trade` | 41 | 外贸 B2B 企业（默认） |
+| `b2b_trade` | 41 | B2B 销售团队（含外贸，默认） |
 | `lite` | 16 | 快速启动、低量级 |
 | `social` | 14 | 社媒驱动销售 |
 | `full` | 40+ | 全部启用 |
+
+## 模型供应商
+
+模板默认使用 **DeepSeek V4 Flash**（100 万上下文，$0.14/$0.28 每百万 token），**DeepSeek V4 Pro** 作为 fallback。改一行即可把整套栈切到 **xAI Grok 4.7**：
+
+```bash
+# deploy/config.sh
+MODEL_PRESET="grok"
+GROK_API_KEY="xai-..."
+```
+
+重新部署后生效：
+
+| 配置 | DeepSeek（默认） | Grok 预设 |
+|------|------------------|-----------|
+| 主模型 | `deepseek/deepseek-v4-flash` | `xai/grok-4.7` |
+| 上下文 | 100 万 token | 50 万 token |
+| 价格 / 百万 token | $0.14 输入 · $0.28 输出 | $2.00 输入 · $6.00 输出 |
+| Fallback | `deepseek/deepseek-v4-pro` | 设置 `FALLBACK_API_KEY` 时保留 DeepSeek V4 Pro |
+
+不想用 API Key？OpenClaw 支持 SuperGrok / X Premium OAuth，VPS 上也能用：
+
+```bash
+openclaw models auth login --provider xai --method oauth
+openclaw models set xai/grok-4.7
+```
+
+任意 OpenAI 兼容端点也可直接改 `PRIMARY_BASE_URL`、`PRIMARY_MODEL_ID`、`PRIMARY_API_TYPE`。Kimi 的逐步配置见 [Running on Kimi](./docs/RUNNING-ON-KIMI.md)。
 
 ## 行业示例
 
@@ -279,7 +344,7 @@ Token 在部署时自动生成并显示在输出中。请妥善保管 — 拥有
 ### 前置条件
 - Linux 服务器（推荐 Ubuntu 20.04+）
 - Node.js 18+
-- AI 模型 API Key（OpenAI、Anthropic、Google、Kimi 等）
+- AI 模型 API Key —— 默认 DeepSeek；也可用 xAI Grok、OpenAI、Anthropic、Google、Kimi 或任意 OpenAI 兼容端点
 - WhatsApp Business 账号（可选但推荐）
 
 ### 配置
@@ -322,6 +387,33 @@ CI 会在每次 push 和 pull request 到 `main` 时自动运行 `npm test`。
 
 然后重启：`systemctl --user restart openclaw-gateway`
 
+### 官方 WhatsApp Business Cloud API
+
+默认渠道使用 OpenClaw 的 WhatsApp Web（Baileys），适合单运营号。合规敏感、多租户或大用量场景，建议改用 Meta 官方 Cloud API（`openclaw-whatsapp-cloud` 插件）：
+
+```bash
+openclaw plugins install openclaw-whatsapp-cloud
+```
+
+它和 xAI GrokBot 的 WhatsApp Business 连接器使用同样的三项凭据：
+
+| 凭据 | 在哪找 |
+|------|--------|
+| **WhatsApp Business Account ID** | Meta Business Suite → 设置 → 账户 → WhatsApp 账户 |
+| **Access token** | 系统用户 token，需 `whatsapp_business_messaging` + `whatsapp_business_management` |
+| **Phone number ID** | Meta 应用 → WhatsApp → API Setup（是 ID，不是手机号） |
+
+连接前先预检：
+
+```bash
+export WHATSAPP_ACCESS_TOKEN="EAAG..."
+export WHATSAPP_BUSINESS_ACCOUNT_ID="123456789012345"
+export WHATSAPP_PHONE_NUMBER_ID="987654321098765"
+./scripts/whatsapp-business-preflight.sh
+```
+
+完整步骤（含 GrokBot 连接器）：**[GrokBot → WhatsApp Business](./docs/GROKBOT-WHATSAPP-BUSINESS.md)**。
+
 ### WhatsApp IP 隔离（多租户）
 
 在同一台服务器上运行多个 Agent 时，每个 Agent 需要唯一的出口 IP，让 WhatsApp 将其识别为独立设备，防止跨账户封号。
@@ -355,11 +447,12 @@ tenant-b ─────────┐    ALL_PROXY=socks5://host:40002
 
 ### 托管部署
 
-不想自己搭？**[PulseAgent](https://pulseagent.io/app)** 提供全托管 B2B AI SDR 服务：
-- 一键部署
-- 管理后台 & 数据分析
-- 多渠道管理
-- 优先技术支持
+不想自己搭？**[PulseAgent](https://pulseagent.io/app)** 直接运行六人数字团队：
+
+- **Leo、Ava、Marco、Serena、Iris、Orion** —— 可按需雇佣一位或全部六位
+- WhatsApp + 邮件统一收件箱，支持 **30 分钟人工接管**
+- 人工审核队列、CRM、知识库、工作流、实时工具调用可视化
+- **$49/月起** · **30 天无理由退款**
 
 [立即体验 →](https://pulseagent.io/app)
 
@@ -380,5 +473,6 @@ MIT — 随意使用。
 
 <p align="center">
   由 <a href="https://pulseagent.io/app">PulseAgent</a> 用心打造<br/>
-  <em>Context as a Service — B2B 外贸 AI SDR</em>
+  <em>面向全球 B2B 的开源 AI 销售团队</em><br/>
+  <a href="https://pulseagent.io/app"><strong>使用托管团队 →</strong></a>
 </p>

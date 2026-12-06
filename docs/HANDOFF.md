@@ -9,7 +9,7 @@
 - 技术栈：Node.js
 - 远程：https://github.com/iPythoning/b2b-sdr-agent-template.git
 - 当前分支：`main`
-- 最后活动：2026-07-31
+- 最后活动：2026-12-06
 
 ## 仓库速览（自动提取，供冷启动）
 
@@ -116,3 +116,12 @@ advinservers / lisahost 这类小供应商**续费到账不会自动恢复被停
 
 - `.github/workflows/validate.yml` 移到 `ops/legacy/github-workflows/`；`scripts/validate-template.sh` 的必检清单同步改路径。
 - 本地门禁仍是 `npm test`（harness 与 gitserver pre-receive 同一入口）。
+
+## 2026-12-06 · Grok 模型预设 + GrokBot WhatsApp Business + README 增长改版
+
+- `deploy/config.sh.example` 新增 `MODEL_PRESET="grok"`（xAI `grok-4.7`，`https://api.x.ai/v1`，`openai-completions`）；预设解析放在文件末尾，deploy/doctor/generate-config 共用同一组值。
+- 新增 `docs/GROKBOT-WHATSAPP-BUSINESS.md`（WABA ID / access token / phone number ID、system-user scopes、24h 窗口、排错表）与 `scripts/whatsapp-business-preflight.sh`（只读校验，token 走 0600 临时 header 文件，不进 URL/argv）。
+- `README.md` / `README.zh-CN.md` 改为「托管六人团队 → pulseagent.io/app + 自托管」双路径，补六位数字员工、200+ 企业等指标、Grok 预设与 Cloud API 段落。
+- `workspace/TOOLS.md` 更新 xAI provider 配置与 Grok OAuth/API key 说明。
+- 验证：`npm test` 9/9 通过（含新增 Grok preset generation 检查）。
+- 未提交：`CHANGELOG.md` 原有改动未纳入本任务；下一步显式 add 本任务文件后提交并推送 `github-archive main`。

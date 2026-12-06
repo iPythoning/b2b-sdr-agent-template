@@ -49,6 +49,24 @@ FALLBACK_BASE_URL="https://api.deepseek.com/v1"
 FALLBACK_API_KEY=""         # Same DeepSeek key works for both
 FALLBACK_API_TYPE="openai"
 
+# ─── Model Preset — switch the whole stack with one line ─────────
+# "deepseek" (default) keeps the two DeepSeek models above.
+# "grok"     uses xAI Grok 4.7 as primary; the DeepSeek fallback above
+#            stays active when FALLBACK_API_KEY is set.
+MODEL_PRESET="deepseek"
+
+# ─── xAI Grok (used when MODEL_PRESET="grok") ────────────────────
+# OpenAI-compatible API · 500k context · $2 in / $6 out per 1M tokens
+# Get API key: https://console.x.ai/  ·  Docs: https://docs.grok.com/
+# OpenClaw also supports Grok OAuth (SuperGrok / X Premium) without an API key:
+#   openclaw models auth login --provider xai --method oauth
+GROK_API_KEY=""
+GROK_MODEL_ID="grok-4.7"
+GROK_MODEL_NAME="Grok 4.7"
+GROK_BASE_URL="https://api.x.ai/v1"
+GROK_CONTEXT_WINDOW=500000
+GROK_MAX_TOKENS=32768
+
 # ─── Channel: WhatsApp ───────────────────────────────────
 WHATSAPP_ENABLED=true
 WHATSAPP_DM_POLICY="open"
@@ -105,3 +123,22 @@ INSTALL_OPENCLAW=true
 AUTO_START=true
 SKILL_PROFILE="b2b_trade"
 EXTRA_SKILLS=""
+
+# ─── Preset resolution (keep at the end) ─────────────────────────
+# config.sh is sourced by deploy.sh, doctor.sh, and generate-config.sh,
+# so resolving the preset here keeps every script on the same values.
+if [ "${MODEL_PRESET:-deepseek}" = "grok" ]; then
+  PRIMARY_PROVIDER="xai"
+  PRIMARY_MODEL_ID="${GROK_MODEL_ID:-grok-4.7}"
+  PRIMARY_MODEL_NAME="${GROK_MODEL_NAME:-Grok 4.7}"
+  PRIMARY_BASE_URL="${GROK_BASE_URL:-https://api.x.ai/v1}"
+  PRIMARY_API_KEY="${GROK_API_KEY:-}"
+  PRIMARY_API_TYPE="openai-completions"
+  PRIMARY_CONTEXT_WINDOW="${GROK_CONTEXT_WINDOW:-500000}"
+  PRIMARY_MAX_TOKENS="${GROK_MAX_TOKENS:-32768}"
+
+  # Drop the DeepSeek fallback when no DeepSeek key is present.
+  if [ -z "${FALLBACK_API_KEY:-}" ]; then
+    FALLBACK_PROVIDER=""
+  fi
+fi

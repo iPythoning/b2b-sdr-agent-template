@@ -1,5 +1,9 @@
 # B2B SDR Agent Template
 
+<p align="center">
+  <a href="https://pulseagent.io/app"><img src="./social-preview.png" alt="PulseAgent — six digital workers for B2B sales" width="100%"></a>
+</p>
+
 <!-- bmc:front -->
 <p align="center"><a href="https://buymeacoffee.com/dayongfan"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&amp;emoji=&amp;slug=dayongfan&amp;button_colour=FFDD00&amp;font_colour=000000&amp;font_family=Cookie&amp;outline_colour=000000&amp;coffee_colour=ffffff" alt="Buy me a coffee"></a></p>
 <!-- /bmc:front -->
@@ -8,25 +12,58 @@
 [![GitHub Stars](https://img.shields.io/github/stars/iPythoning/b2b-sdr-agent-template)](https://github.com/iPythoning/b2b-sdr-agent-template/stargazers)
 [![GitHub Issues](https://img.shields.io/github/issues/iPythoning/b2b-sdr-agent-template)](https://github.com/iPythoning/b2b-sdr-agent-template/issues)
 
+**An open-source AI sales team for B2B.** Six digital workers — prospecting, research, outreach, qualification, strategy, and closing — that work WhatsApp, email, and Telegram around the clock.
+
+**Run the hosted team at [pulseagent.io/app](https://pulseagent.io/app)** — six workers, live in minutes, from **$49/mo** with a **30-day money-back guarantee**. Or **self-host this repo for free** and keep every byte of customer data on your own server.
+
+<p align="center">
+  <a href="https://pulseagent.io/app"><img src="https://img.shields.io/badge/▶_Run_the_hosted_team-pulseagent.io%2Fapp-6366f1?style=for-the-badge" alt="Run the hosted team"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Self--host-5_minutes-111827?style=for-the-badge" alt="Self-host in 5 minutes"></a>
+  <a href="./docs/GROKBOT-WHATSAPP-BUSINESS.md"><img src="https://img.shields.io/badge/GrokBot-WhatsApp_Business-000000?style=for-the-badge" alt="GrokBot WhatsApp Business"></a>
+</p>
+
+> **New · 2026-12-06** — **Grok 4.7 is a first-class model.** Set `MODEL_PRESET="grok"` in `deploy/config.sh` and the whole SDR stack runs on xAI's `grok-4.7` (500k context, tool calling, image input). Also new: a [GrokBot → WhatsApp Business guide](./docs/GROKBOT-WHATSAPP-BUSINESS.md) with a read-only credential preflight script.
+
 <a href="https://www.producthunt.com/products/b2b-sdr-agent?embed=true&utm_source=badge-b2b-sdr-agent&utm_medium=badge&utm_source=badge-b2b-sdr-agent" target="_blank"><img src="https://ph-files.imgix.net/388786bc-d811-4059-9f0d-40d5fc49d848.png?auto=format&fit=crop&w=80&h=80" alt="PulseAgent B2B SDR Agent Skill - Product Hunt" width="80" height="80" align="left" style="margin-right:12px" /></a>
 
-**We're live on Product Hunt!** → [PulseAgent B2B SDR Agent Skill](https://www.producthunt.com/products/b2b-sdr-agent?embed=true&utm_source=embed&utm_medium=post_embed) — Open-source AI SDR for WhatsApp, Email & Telegram. An upvote means the world to us 🙏
+**Live on Product Hunt** → [PulseAgent B2B SDR Agent Skill](https://www.producthunt.com/products/b2b-sdr-agent?embed=true&utm_source=embed&utm_medium=post_embed) — an upvote means the world to us 🙏
 
 <br clear="left" />
 
-> Turn any B2B export business into an AI-powered sales machine in 5 minutes.
+### Hosted or self-hosted?
 
-> ✅ **New · 2026-06-07** — **Template v3.8.0**: GitHub Actions CI for `npm test`, post-deploy `deploy/doctor.sh` health checks, configurable remote OpenClaw paths for non-root deployments, and expanded validation for skill counts + workspace path generation. [See full changelog →](./CHANGELOG.md)
+| | **Hosted — PulseAgent** | **Self-hosted — this repo** |
+|---|---|---|
+| **Time to first lead** | Minutes | ~5 minutes on a VPS |
+| **Team** | Six digital workers, hire individually | One customizable agent |
+| **Channels** | WhatsApp, email, unified inbox | WhatsApp, Telegram, email |
+| **Human control** | Approval queue + 30-minute takeover | Your own review process |
+| **CRM & knowledge** | Built in | Google Sheets / Notion / REST + Markdown KB |
+| **Models** | Managed, including Grok | DeepSeek default; Grok, Kimi, or any OpenAI-compatible endpoint |
+| **Data** | Managed by PulseAgent | Stays on your server |
+| **Cost** | From $49/mo · 30-day money-back | Server + model API costs |
+| **Best for** | Teams that want outcomes now | Teams that want full control |
 
-> 🚀 **New · 2026-06-12** — **OpenClaw v2026.6.6**: Security hardening across 10+ vectors (exec approvals fail-closed, deleted-agent ACP bypasses closed), Telegram account-scoped topic routing, iMessage always-on inbound restart, WhatsApp successor-controller fix, Claude Fable 5 adaptive thinking support, and faster UI startup via cached model metadata. [See full changelog →](./CHANGELOG.md)
+### The six digital workers
 
-> 📦 **Add-on · 2026-05-22** — **[WhatsApp Legacy Account Onboarding Spec v0.5](./whatsapp-old-account-onboarding/docs/README.md)** *(Path D — Multi-Device fetch)*: Lowest-friction history acquisition — customer scans one QR, waits for Multi-Device sync, `bootstrap.sh` pulls .txt files straight from PulseAgent. No backup, no password, no USB. Backup-extraction (v0.4) still default for zero-downtime tenants. Three-layer architecture (MemOS + sales_playbook + conversation_history), A/B/C/D delivery decision tree, strict auto-onboard gate. [Release notes →](https://github.com/iPythoning/b2b-sdr-agent-template/releases/tag/whatsapp-onboarding-v0.5)
+| Worker | Role | What they do |
+|--------|------|--------------|
+| **Leo** | Prospecting Specialist | Mines industry databases, public reports, and social networks for hidden high-value leads |
+| **Ava** | Intelligence Research Specialist | Turns raw leads into buyer profiles — org charts, decision-makers, purchase history |
+| **Marco** | Global Outreach Specialist | Writes and sends multilingual, culturally-aware email and WhatsApp outreach |
+| **Serena** | AI Sales Development Rep | Qualifies inbound 24/7 with BANT, intent scoring, and clean handoffs |
+| **Iris** | Market Strategy & Product Intel | Decodes market trends, target-market fit, compliance, and product strategy |
+| **Orion** | Deal Closing & Ops Coordinator | Handles CPQ quoting, negotiation, delivery planning, and payment terms |
 
-An open-source, production-ready template for building AI Sales Development Representatives (SDRs) that handle the **full sales pipeline** — from lead capture to deal closing — across WhatsApp, Telegram, and email.
+<p align="center"><sub><b>200+</b> businesses · <b>50,000+</b> leads discovered · <b>12,000+</b> outreach conversations · <b>3,200+</b> qualified opportunities · <b>97.3%</b> response rate</sub></p>
 
-Built on [OpenClaw](https://openclaw.dev), battle-tested with real B2B export companies.
+The hosted app also gives you a human approval queue, a unified WhatsApp + email inbox with 30-minute human takeover, CRM, knowledge-base onboarding, workflows, a marketplace, live tool-call visualization, and usage-based credits — so you can audit and intervene at any step.
+
+The same 10-stage SDR workflow is packaged here as plain Markdown + shell. Inspect it, fork it, run it on your own server. No lock-in: the workspace files are yours.
 
 **🌐 English | [中文](./README.zh-CN.md) | [Español](./README.es.md) | [Français](./README.fr.md) | [العربية](./README.ar.md) | [Português](./README.pt-BR.md) | [日本語](./README.ja.md) | [Русский](./README.ru.md)**
+
+> 📦 **Add-on · 2026-05-22** — **[WhatsApp Legacy Account Onboarding Spec v0.5](./whatsapp-old-account-onboarding/docs/README.md)** *(Path D — Multi-Device fetch)*: lowest-friction history acquisition — customer scans one QR, waits for Multi-Device sync, `bootstrap.sh` pulls .txt files straight from PulseAgent. No backup, no password, no USB. Three-layer architecture (MemOS + sales_playbook + conversation_history), A/B/C/D delivery decision tree, strict auto-onboard gate. [Release notes →](https://github.com/iPythoning/b2b-sdr-agent-template/releases/tag/whatsapp-onboarding-v0.5)
 
 ---
 
@@ -255,14 +292,42 @@ Choose a pre-configured skill set based on your needs:
 
 | Profile | Skills | Best For |
 |---------|--------|----------|
-| `b2b_trade` | 41 skills | B2B export companies (default) |
+| `b2b_trade` | 41 skills | B2B sales teams, including exporters (default) |
 | `lite` | 16 skills | Getting started, low-volume |
 | `social` | 14 skills | Social media-focused sales |
 | `full` | 40+ skills | Everything enabled |
 
+## Model Providers
+
+The template ships with **DeepSeek V4 Flash** as the default (1M context, $0.14/$0.28 per 1M tokens) and **DeepSeek V4 Pro** as fallback. Switch the whole stack to **xAI Grok 4.7** with one line:
+
+```bash
+# deploy/config.sh
+MODEL_PRESET="grok"
+GROK_API_KEY="xai-..."
+```
+
+Then redeploy. What changes:
+
+| Setting | DeepSeek (default) | Grok preset |
+|---------|--------------------|-------------|
+| Primary | `deepseek/deepseek-v4-flash` | `xai/grok-4.7` |
+| Context | 1M tokens | 500k tokens |
+| Price / 1M | $0.14 in · $0.28 out | $2.00 in · $6.00 out |
+| Fallback | `deepseek/deepseek-v4-pro` | DeepSeek V4 Pro when `FALLBACK_API_KEY` is set |
+
+Prefer OAuth over an API key? OpenClaw supports SuperGrok / X Premium sign-in on a VPS:
+
+```bash
+openclaw models auth login --provider xai --method oauth
+openclaw models set xai/grok-4.7
+```
+
+Any OpenAI-compatible endpoint works too — edit `PRIMARY_BASE_URL`, `PRIMARY_MODEL_ID`, and `PRIMARY_API_TYPE` directly. For a step-by-step Kimi setup, see [Running on Kimi](./docs/RUNNING-ON-KIMI.md).
+
 ## Industry Examples
 
-Ready-to-use configurations for common B2B export verticals:
+Ready-to-use configurations for common B2B manufacturing and export verticals:
 
 | Industry | Directory | Highlights |
 |----------|-----------|------------|
@@ -335,6 +400,32 @@ To change after deployment, edit `~/.openclaw/openclaw.json` on the server:
 
 Then restart: `systemctl --user restart openclaw-gateway`
 
+### Official WhatsApp Business Cloud API
+
+The default channel uses WhatsApp Web (Baileys) through OpenClaw — fine for one operator number. For compliance-sensitive, multi-tenant, or high-volume deployments, use Meta's official Cloud API via the `openclaw-whatsapp-cloud` plugin:
+
+```bash
+openclaw plugins install openclaw-whatsapp-cloud
+```
+
+It uses the same three credentials as xAI GrokBot's WhatsApp Business connector:
+
+| Credential | Where to find it |
+|------------|------------------|
+| **WhatsApp Business Account ID** | Meta Business Suite → Settings → Accounts → WhatsApp accounts |
+| **Access token** | System-user token with `whatsapp_business_messaging` + `whatsapp_business_management` |
+| **Phone number ID** | Meta app → WhatsApp → API Setup (the ID, not the phone number) |
+
+Validate them before connecting anything:
+
+```bash
+export WHATSAPP_ACCESS_TOKEN="EAAG..."
+export WHATSAPP_BUSINESS_ACCOUNT_ID="123456789012345"
+export WHATSAPP_PHONE_NUMBER_ID="987654321098765"
+./scripts/whatsapp-business-preflight.sh
+```
+
+Full walkthrough, including the GrokBot connector: **[GrokBot → WhatsApp Business](./docs/GROKBOT-WHATSAPP-BUSINESS.md)**.
 
 > 💡 **Keep your sender number alive**: aggressive outreach gets new WhatsApp numbers banned fast. Free toolkit at [PaibaoWork](https://paibaowork.com) （中文） — ban self-check, account warm-up tracker, appeal letter generator, team anti-association check.
 
@@ -343,7 +434,7 @@ Then restart: `systemctl --user restart openclaw-gateway`
 ### Prerequisites
 - A Linux server (Ubuntu 20.04+ recommended)
 - Node.js 18+
-- An AI model API key (OpenAI, Anthropic, Google, Kimi, etc.)
+- An AI model API key — DeepSeek by default; xAI Grok, OpenAI, Anthropic, Google, Kimi, or any OpenAI-compatible endpoint
 - WhatsApp Business account (optional but recommended)
 
 ### Configuration
@@ -413,11 +504,12 @@ To auto-enable during deploy, set `IP_ISOLATE=true` in `config.sh`.
 
 ### Managed Deployment
 
-Don't want to self-host? **[PulseAgent](https://pulseagent.io/app)** offers fully managed B2B SDR agents with:
-- One-click deployment
-- Dashboard & analytics
-- Multi-channel management
-- Priority support
+Don't want to self-host? **[PulseAgent](https://pulseagent.io/app)** runs the six-worker team for you:
+
+- **Leo, Ava, Marco, Serena, Iris, and Orion** — hire one worker or all six
+- Unified WhatsApp + email inbox with **30-minute human takeover**
+- Human approval queue, CRM, knowledge base, workflows, and live tool-call view
+- From **$49/mo** · **30-day money-back guarantee**
 
 [Get Started →](https://pulseagent.io/app)
 
@@ -434,6 +526,7 @@ Join the conversation, ask questions, and share your use cases:
 - [PulseAgent Blog](https://pulseagent.io/en/blog) — Tutorials, release notes, and case studies
 - [Open Source Hub](https://pulseagent.io/en/open-source) — All repos, docs, and ecosystem links
 - [ClawHub](https://clawhub.ai) — Browse and install AI agent skills
+- [GrokBot → WhatsApp Business](docs/GROKBOT-WHATSAPP-BUSINESS.md) — connector setup, credential preflight, troubleshooting
 - [Running on Kimi K2.6](docs/RUNNING-ON-KIMI.md) — LLM setup guide (pitfalls, auth profiles, context budgeting)
 
 ## Contributing
@@ -453,7 +546,8 @@ MIT — use it for anything.
 
 <p align="center">
   Built with ❤️ by <a href="https://pulseagent.io/app">PulseAgent</a><br/>
-  <em>Context as a Service — AI SDR for B2B Export</em>
+  <em>Open-source AI sales team for global B2B</em><br/>
+  <a href="https://pulseagent.io/app"><strong>Run the hosted team →</strong></a>
 </p>
 
 <!-- bmc:end -->
