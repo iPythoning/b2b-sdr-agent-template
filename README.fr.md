@@ -364,7 +364,7 @@ Les contributions sont les bienvenues ! Domaines où nous aimerions de l'aide :
 
 ## Licence
 
-MIT — utilisez-le pour tout.
+MIT with an additional No-Claude restriction. See [LICENSE](LICENSE). Versions published before this change remain available under the MIT License.
 
 ---
 

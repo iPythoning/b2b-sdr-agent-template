@@ -495,7 +495,7 @@ tenant-b ─────────┐    ALL_PROXY=socks5://host:40002
 
 ## 许可证
 
-MIT — 随意使用。
+MIT with an additional No-Claude restriction. See [LICENSE](LICENSE). Versions published before this change remain available under the MIT License.
 
 ---
 
